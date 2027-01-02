@@ -9,4 +9,10 @@ export const env = {
   databaseUrl:
     process.env.DATABASE_URL ??
     'postgresql://postgres:postgres@localhost:5432/returnload',
+  jwtSecret: process.env.JWT_SECRET ?? 'dev-only-insecure-secret-change-me',
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '7d',
+  loginRateLimitMax: Number(process.env.LOGIN_RATE_LIMIT_MAX ?? 5),
+  adminSeedPhone: process.env.ADMIN_SEED_PHONE ?? '+919000000000',
+  adminSeedName: process.env.ADMIN_SEED_NAME ?? 'ReturnLoad Admin',
+  adminSeedPassword: process.env.ADMIN_SEED_PASSWORD ?? '',
 };

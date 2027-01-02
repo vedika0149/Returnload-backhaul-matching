@@ -4,6 +4,8 @@ import express, { Request, Response } from 'express';
 import helmet from 'helmet';
 import { env } from './config/env';
 import { pool } from './db/pool';
+import { errorHandler } from './middleware/errorHandler';
+import { authRouter } from './routes/authRoutes';
 
 export const app = express();
 
@@ -36,3 +38,7 @@ app.get('/api/health', async (_req: Request, res: Response) => {
     });
   }
 });
+
+app.use('/api/auth', authRouter);
+
+app.use(errorHandler);

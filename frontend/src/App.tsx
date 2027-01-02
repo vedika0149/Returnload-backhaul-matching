@@ -1,52 +1,47 @@
-import { useEffect, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { ProtectedRoute } from './components/ProtectedRoute';
+import { AuthProvider, getHomeRouteForRole, useAuth } from './context/AuthContext';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import LoginPage from './pages/auth/LoginPage';
+import SignupPage from './pages/auth/SignupPage';
+import BusinessDashboard from './pages/business/BusinessDashboard';
+import DriverDashboard from './pages/driver/DriverDashboard';
 
-interface HealthResponse {
-  status: string;
-  database: string;
-  postgisVersion?: string;
-  message?: string;
+function RootRedirect() {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return <main className="container">Loading session...</main>;
+  }
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+  return <Navigate to={getHomeRouteForRole(user.role)} replace />;
 }
 
 export default function App() {
-  const [health, setHealth] = useState<HealthResponse | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetch('/api/health', { credentials: 'include' })
-      .then(async (res) => {
-        const data = (await res.json()) as HealthResponse;
-        if (!res.ok) {
-          throw new Error(data.message ?? `HTTP ${res.status}`);
-        }
-        setHealth(data);
-      })
-      .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : 'Failed to reach API');
-      });
-  }, []);
-
   return (
-    <main className="container">
-      <h1>ReturnLoad — Phase 1</h1>
-      <p>Backend &amp; PostGIS connectivity check via <code>/api/health</code>.</p>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<RootRedirect />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
 
-      {!health && !error && (
-        <div className="status-box">Checking backend health...</div>
-      )}
+          <Route element={<ProtectedRoute allowedRoles={['DRIVER']} />}>
+            <Route path="/driver" element={<DriverDashboard />} />
+          </Route>
 
-      {health && (
-        <div className="status-box status-ok">
-          <strong>Status:</strong> {health.status} <br />
-          <strong>Database:</strong> {health.database} <br />
-          <strong>PostGIS:</strong> {health.postgisVersion}
-        </div>
-      )}
+          <Route element={<ProtectedRoute allowedRoles={['BUSINESS']} />}>
+            <Route path="/business" element={<BusinessDashboard />} />
+          </Route>
 
-      {error && (
-        <div className="status-box status-err">
-          <strong>Error:</strong> {error}
-        </div>
-      )}
-    </main>
+          <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
+            <Route path="/admin" element={<AdminDashboard />} />
+          </Route>
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
