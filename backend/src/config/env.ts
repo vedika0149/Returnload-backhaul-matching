@@ -15,4 +15,6 @@ export const env = {
   adminSeedPhone: process.env.ADMIN_SEED_PHONE ?? '+919000000000',
   adminSeedName: process.env.ADMIN_SEED_NAME ?? 'ReturnLoad Admin',
   adminSeedPassword: process.env.ADMIN_SEED_PASSWORD ?? '',
+  osrmBaseUrl:
+    process.env.OSRM_BASE_URL ?? 'https://router.project-osrm.org',
 };

@@ -18,6 +18,16 @@ body {
   border-radius: 10px;
 }
 
+.container-wide {
+  max-width: 920px;
+}
+
+.card {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
 .form {
   display: flex;
   flex-direction: column;
@@ -25,7 +35,19 @@ body {
   margin-top: 16px;
 }
 
-.form label {
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.full-span {
+  grid-column: 1 / -1;
+}
+
+.form label,
+.form-grid label {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -34,7 +56,9 @@ body {
 }
 
 .form input,
-.form select {
+.form select,
+.form-grid input,
+.form-grid select {
   padding: 10px 12px;
   font-size: 14px;
   border: 1px solid #d1d5db;
@@ -52,6 +76,15 @@ button {
   cursor: pointer;
 }
 
+button.btn-secondary {
+  color: #1f2937;
+  background-color: #e5e7eb;
+}
+
+button.btn-danger {
+  background-color: #dc2626;
+}
+
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
@@ -64,9 +97,27 @@ button:disabled {
   gap: 12px;
 }
 
+.row-gap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .muted {
   margin-top: 16px;
   font-size: 14px;
+  color: #6b7280;
+}
+
+.muted-inline {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.muted-small {
+  font-size: 13px;
   color: #6b7280;
 }
 
@@ -84,5 +135,54 @@ button:disabled {
 
 .status-err {
   background: #fef2f2;
+  color: #991b1b;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.list-item-active {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 9999px;
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.badge-green {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.badge-amber {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-red {
+  background: #fee2e2;
   color: #991b1b;
 }

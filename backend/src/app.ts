@@ -5,7 +5,10 @@ import helmet from 'helmet';
 import { env } from './config/env';
 import { pool } from './db/pool';
 import { errorHandler } from './middleware/errorHandler';
+import { adminRouter } from './routes/adminRoutes';
 import { authRouter } from './routes/authRoutes';
+import { tripRouter } from './routes/tripRoutes';
+import { vehicleRouter } from './routes/vehicleRoutes';
 
 export const app = express();
 
@@ -40,5 +43,8 @@ app.get('/api/health', async (_req: Request, res: Response) => {
 });
 
 app.use('/api/auth', authRouter);
+app.use('/api/vehicles', vehicleRouter);
+app.use('/api/trips', tripRouter);
+app.use('/api/admin', adminRouter);
 
 app.use(errorHandler);

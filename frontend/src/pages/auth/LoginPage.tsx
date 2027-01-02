@@ -33,6 +33,7 @@ export default function LoginPage() {
           Phone Number
           <input
             type="tel"
+            autoComplete="username"
             placeholder="+919876543210"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
@@ -44,6 +45,7 @@ export default function LoginPage() {
           Password
           <input
             type="password"
+            autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
